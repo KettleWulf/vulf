@@ -4,6 +4,7 @@ import type { Player } from "./Player";
 export class Passage extends InteractableObject {
   public locked: boolean;
   public requiredItemId: string;
+  public destinationRoomId: string;
 
   constructor(
     id: string,
@@ -15,11 +16,13 @@ export class Passage extends InteractableObject {
     collidable: boolean,
     locked: boolean,
     requiredItemId: string,
+    destinationRoomId: string,
   ) {
     super(id, x, y, width, height, color, collidable);
 
     this.locked = locked;
     this.requiredItemId = requiredItemId;
+    this.destinationRoomId = destinationRoomId;
   }
 
   interact(player: Player): void {
