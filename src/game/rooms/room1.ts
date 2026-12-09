@@ -26,6 +26,7 @@ export const room1 = {
       true,
       "silver-key",
       "room2",
+      { x: 750, y: 400 },
     ),
 
     new Passage(
@@ -39,6 +40,7 @@ export const room1 = {
       false,
       "none",
       "room5",
+      { x: 400, y: 500 },
     ),
 
     new Item("key", 350, 350, 20, 20, 0xffff00, "silver-key"),

@@ -8,6 +8,7 @@ import type { GameObject } from "./objects/GameObject";
 import { Item } from "./objects/Item";
 import { Passage } from "./objects/Passage";
 import { rooms } from "./rooms/rooms";
+import type { RoomId } from "./rooms/rooms";
 
 export const Canvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -38,27 +39,41 @@ export const Canvas = () => {
 
       let currentRoom = rooms["room1"];
 
-      currentRoom.objects.forEach((object) => {
-        const graphic = new Graphics();
+      let obstacles: GameObject[] = [];
+      let interactables: InteractableObject[] = [];
+      let passages: Passage[] = [];
 
-        graphic.rect(0, 0, object.width, object.height);
-        graphic.fill(object.color);
-        graphic.position.set(object.x, object.y);
+      const loadRoom = (roomId: RoomId) => {
+        for (const graphic of graphics.values()) {
+          graphic.destroy();
+        }
 
-        app.stage.addChild(graphic);
+        graphics.clear();
 
-        graphics.set(object, graphic);
-      });
+        currentRoom = rooms[roomId];
 
-      const obstacles = currentRoom.objects.filter(
-        (object) => object.collidable,
-      );
-      const interactables = currentRoom.objects.filter(
-        (object) => object instanceof InteractableObject,
-      );
-      const passages = currentRoom.objects.filter(
-        (object) => object instanceof Passage,
-      );
+        currentRoom.objects.forEach((object) => {
+          const graphic = new Graphics();
+
+          graphic.rect(0, 0, object.width, object.height);
+          graphic.fill(object.color);
+          graphic.position.set(object.x, object.y);
+
+          app.stage.addChild(graphic);
+
+          graphics.set(object, graphic);
+        });
+
+        obstacles = currentRoom.objects.filter((object) => object.collidable);
+        interactables = currentRoom.objects.filter(
+          (object) => object instanceof InteractableObject,
+        );
+        passages = currentRoom.objects.filter(
+          (object) => object instanceof Passage,
+        );
+      };
+
+      loadRoom(currentRoom.id);
 
       const player = new Player("player", 400, 300, 30, 30, 0x00ff00, true);
       const playerGraphic = new Graphics();
