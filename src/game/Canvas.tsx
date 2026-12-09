@@ -36,7 +36,7 @@ export const Canvas = () => {
 
       const graphics = new Map<GameObject, Graphics>();
 
-      room1.forEach((object) => {
+      room1.objects.forEach((object) => {
         const graphic = new Graphics();
 
         graphic.rect(0, 0, object.width, object.height);
@@ -48,11 +48,13 @@ export const Canvas = () => {
         graphics.set(object, graphic);
       });
 
-      const obstacles = room1.filter((object) => object.collidable);
-      const interactables = room1.filter(
+      const obstacles = room1.objects.filter((object) => object.collidable);
+      const interactables = room1.objects.filter(
         (object) => object instanceof InteractableObject,
       );
-      const passages = room1.filter((object) => object instanceof Passage);
+      const passages = room1.objects.filter(
+        (object) => object instanceof Passage,
+      );
 
       const player = new Player("player", 400, 300, 30, 30, 0x00ff00, true);
       const playerGraphic = new Graphics();
@@ -91,7 +93,7 @@ export const Canvas = () => {
           });
         }
 
-        room1.forEach((object) => {
+        room1.objects.forEach((object) => {
           if (object instanceof Item) {
             const graphic = graphics.get(object);
 
