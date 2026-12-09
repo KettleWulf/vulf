@@ -1,6 +1,5 @@
 import { Application, Graphics } from "pixi.js";
 import { useEffect, useRef } from "react";
-import { room1 } from "./rooms/room1";
 import { isColliding, tryMove } from "./systems/collisions";
 import { Player } from "./objects/Player";
 import { setKeys } from "./systems/controls";
@@ -8,6 +7,7 @@ import { InteractableObject } from "./objects/InteractableObject";
 import type { GameObject } from "./objects/GameObject";
 import { Item } from "./objects/Item";
 import { Passage } from "./objects/Passage";
+import { rooms } from "./rooms/rooms";
 
 export const Canvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -36,7 +36,9 @@ export const Canvas = () => {
 
       const graphics = new Map<GameObject, Graphics>();
 
-      room1.objects.forEach((object) => {
+      let currentRoom = rooms["room1"];
+
+      currentRoom.objects.forEach((object) => {
         const graphic = new Graphics();
 
         graphic.rect(0, 0, object.width, object.height);
@@ -48,11 +50,13 @@ export const Canvas = () => {
         graphics.set(object, graphic);
       });
 
-      const obstacles = room1.objects.filter((object) => object.collidable);
-      const interactables = room1.objects.filter(
+      const obstacles = currentRoom.objects.filter(
+        (object) => object.collidable,
+      );
+      const interactables = currentRoom.objects.filter(
         (object) => object instanceof InteractableObject,
       );
-      const passages = room1.objects.filter(
+      const passages = currentRoom.objects.filter(
         (object) => object instanceof Passage,
       );
 
@@ -93,7 +97,7 @@ export const Canvas = () => {
           });
         }
 
-        room1.objects.forEach((object) => {
+        currentRoom.objects.forEach((object) => {
           if (object instanceof Item) {
             const graphic = graphics.get(object);
 
