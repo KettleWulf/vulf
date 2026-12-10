@@ -43,11 +43,12 @@ export const Canvas = () => {
       playerGraphic.fill(player.color);
       playerGraphic.position.set(player.x, player.y);
 
-      let currentRoom = rooms["room1"];
-
-      let obstacles: GameObject[] = [];
-      let interactables: InteractableObject[] = [];
-      let passages: Passage[] = [];
+      const roomState = {
+        currentRoom: rooms["room1"],
+        obstacles: [] as GameObject[],
+        interactables: [] as InteractableObject[],
+        passages: [] as Passage[],
+      };
 
       const loadRoom = (roomId: RoomId) => {
         for (const graphic of graphics.values()) {
@@ -56,9 +57,9 @@ export const Canvas = () => {
 
         graphics.clear();
 
-        currentRoom = rooms[roomId];
+        roomState.currentRoom = rooms[roomId];
 
-        currentRoom.objects.forEach((object) => {
+        roomState.currentRoom.objects.forEach((object) => {
           const graphic = new Graphics();
 
           graphic.rect(0, 0, object.width, object.height);
@@ -70,18 +71,20 @@ export const Canvas = () => {
           graphics.set(object, graphic);
         });
 
-        obstacles = currentRoom.objects.filter((object) => object.collidable);
-        interactables = currentRoom.objects.filter(
+        roomState.obstacles = roomState.currentRoom.objects.filter(
+          (object) => object.collidable,
+        );
+        roomState.interactables = roomState.currentRoom.objects.filter(
           (object) => object instanceof InteractableObject,
         );
-        passages = currentRoom.objects.filter(
+        roomState.passages = roomState.currentRoom.objects.filter(
           (object) => object instanceof Passage,
         );
 
         app.stage.addChild(playerGraphic);
       };
 
-      loadRoom(currentRoom.id);
+      loadRoom(roomState.currentRoom.id);
 
       const keys = setKeys(controller.signal);
 
@@ -89,30 +92,54 @@ export const Canvas = () => {
         const speed = player.speed * ticker.deltaTime;
 
         if (keys.has("w")) {
-          tryMove(player.y - speed, "y", player, obstacles, passages);
+          tryMove(
+            player.y - speed,
+            "y",
+            player,
+            roomState.obstacles,
+            roomState.passages,
+          );
         }
 
         if (keys.has("s")) {
-          tryMove(player.y + speed, "y", player, obstacles, passages);
+          tryMove(
+            player.y + speed,
+            "y",
+            player,
+            roomState.obstacles,
+            roomState.passages,
+          );
         }
 
         if (keys.has("a")) {
-          tryMove(player.x - speed, "x", player, obstacles, passages);
+          tryMove(
+            player.x - speed,
+            "x",
+            player,
+            roomState.obstacles,
+            roomState.passages,
+          );
         }
 
         if (keys.has("d")) {
-          tryMove(player.x + speed, "x", player, obstacles, passages);
+          tryMove(
+            player.x + speed,
+            "x",
+            player,
+            roomState.obstacles,
+            roomState.passages,
+          );
         }
 
         if (keys.has("e")) {
-          interactables.forEach((object) => {
+          roomState.interactables.forEach((object) => {
             if (isColliding(player, object.actionArea)) {
               object.interact(player);
             }
           });
         }
 
-        currentRoom.objects.forEach((object) => {
+        roomState.currentRoom.objects.forEach((object) => {
           if (object instanceof Item) {
             const graphic = graphics.get(object);
 
