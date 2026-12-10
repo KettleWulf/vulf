@@ -24,12 +24,12 @@ export const room2: Room = {
       50,
       0x652121,
       true,
-      true,
-      "silver-key",
-      "room2",
+      false,
+      "none",
+      "room1",
       { x: 750, y: 400 },
     ),
 
-    new Item("key", 350, 350, 20, 20, 0xffff00, "silver-key"),
+    new Item("key", 350, 350, 20, 20, 0xffff00, "bronze-key"),
   ],
 };

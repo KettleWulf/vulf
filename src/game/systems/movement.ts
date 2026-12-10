@@ -1,5 +1,10 @@
 import { isColliding, type Rect } from "./collisions";
 
+export type Position = {
+  x: number;
+  y: number;
+};
+
 export const tryMove = (
   nextOnAxis: number,
   axis: "x" | "y",
