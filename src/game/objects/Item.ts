@@ -19,9 +19,11 @@ export class Item extends InteractableObject {
   }
 
   interact(player: Player) {
+    if (this.collected) return;
     this.collected = true;
     player.inventory.push(this.itemId);
 
     console.log(`Collected item: ${this.itemId}`);
+    console.log(`Player inventory: ${player.inventory.join(", ")}`);
   }
 }
