@@ -37,6 +37,12 @@ export const Canvas = () => {
 
       const graphics = new Map<GameObject, Graphics>();
 
+      const player = new Player("player", 400, 300, 30, 30, 0x00ff00, true);
+      const playerGraphic = new Graphics();
+      playerGraphic.rect(0, 0, player.width, player.height);
+      playerGraphic.fill(player.color);
+      playerGraphic.position.set(player.x, player.y);
+
       let currentRoom = rooms["room1"];
 
       let obstacles: GameObject[] = [];
@@ -71,17 +77,11 @@ export const Canvas = () => {
         passages = currentRoom.objects.filter(
           (object) => object instanceof Passage,
         );
+
+        app.stage.addChild(playerGraphic);
       };
 
       loadRoom(currentRoom.id);
-
-      const player = new Player("player", 400, 300, 30, 30, 0x00ff00, true);
-      const playerGraphic = new Graphics();
-      playerGraphic.rect(0, 0, player.width, player.height);
-      playerGraphic.fill(player.color);
-      playerGraphic.position.set(player.x, player.y);
-
-      app.stage.addChild(playerGraphic);
 
       const keys = setKeys(controller.signal);
 
