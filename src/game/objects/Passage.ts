@@ -1,14 +1,13 @@
+import type { RoomId } from "../rooms/rooms";
+import type { Position } from "../systems/movement";
 import { InteractableObject } from "./InteractableObject";
 import type { Player } from "./Player";
 
 export class Passage extends InteractableObject {
   public locked: boolean;
   public requiredItemId: string;
-  public destinationRoomId: string;
-  public destinationPosition: {
-    x: number;
-    y: number;
-  };
+  public destinationRoomId: RoomId;
+  public destinationPosition: Position;
 
   constructor(
     id: string,
@@ -20,8 +19,8 @@ export class Passage extends InteractableObject {
     collidable: boolean,
     locked: boolean,
     requiredItemId: string,
-    destinationRoomId: string,
-    destinationPosition: { x: number; y: number },
+    destinationRoomId: RoomId,
+    destinationPosition: Position,
   ) {
     super(id, x, y, width, height, color, collidable);
 

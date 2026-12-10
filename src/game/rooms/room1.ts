@@ -1,8 +1,9 @@
 import { GameObject } from "../objects/GameObject";
 import { Item } from "../objects/Item";
 import { Passage } from "../objects/Passage";
+import type { Room } from "./rooms";
 
-export const room1 = {
+export const room1: Room = {
   id: "room1",
   objects: [
     new GameObject("floor", 0, 0, 800, 600, 0x64513d, false),
@@ -39,7 +40,7 @@ export const room1 = {
       true,
       false,
       "none",
-      "room5",
+      "room2",
       { x: 400, y: 500 },
     ),
 

@@ -9,6 +9,9 @@ import { Item } from "./objects/Item";
 import { Passage } from "./objects/Passage";
 import { rooms } from "./rooms/rooms";
 import type { RoomId } from "./rooms/rooms";
+import type { Position } from "./systems/movement";
+
+const startPosition: Position = { x: 400, y: 300 };
 
 export const Canvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -50,7 +53,7 @@ export const Canvas = () => {
         passages: [] as Passage[],
       };
 
-      const loadRoom = (roomId: RoomId) => {
+      const loadRoom = (roomId: RoomId, position: Position) => {
         for (const graphic of graphics.values()) {
           graphic.destroy();
         }
@@ -58,6 +61,9 @@ export const Canvas = () => {
         graphics.clear();
 
         roomState.currentRoom = rooms[roomId];
+
+        player.x = position.x;
+        player.y = position.y;
 
         roomState.currentRoom.objects.forEach((object) => {
           const graphic = new Graphics();
@@ -84,7 +90,7 @@ export const Canvas = () => {
         app.stage.addChild(playerGraphic);
       };
 
-      loadRoom(roomState.currentRoom.id);
+      loadRoom(roomState.currentRoom.id, startPosition);
 
       const keys = setKeys(controller.signal);
 
