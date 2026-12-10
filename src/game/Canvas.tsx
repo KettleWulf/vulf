@@ -90,6 +90,29 @@ export const Canvas = () => {
         app.stage.addChild(playerGraphic);
       };
 
+      const checkRoomTransition = () => {
+        const center = {
+          x: player.x + player.width / 2,
+          y: player.y + player.height / 2,
+        };
+
+        const offCanvas =
+          center.x <= 0 ||
+          center.x >= app.screen.width ||
+          center.y <= 0 ||
+          center.y >= app.screen.height;
+
+        if (!offCanvas) return;
+
+        const passage = roomState.passages.find(
+          (passage) => !passage.locked && isColliding(player, passage),
+        );
+
+        if (!passage) return;
+
+        loadRoom(passage.destinationRoomId, passage.destinationPosition);
+      };
+
       loadRoom(roomState.currentRoom.id, startPosition);
 
       const keys = setKeys(controller.signal);
@@ -154,6 +177,8 @@ export const Canvas = () => {
             }
           }
         });
+
+        checkRoomTransition();
 
         playerGraphic.position.set(player.x, player.y);
       });
