@@ -24,10 +24,10 @@ export const room1: Room = {
       50,
       0x652121,
       true,
-      true,
-      "silver-key",
       "room2",
       { x: 750, y: 400 },
+      true,
+      "silver-key",
     ),
 
     new Passage(
@@ -38,10 +38,10 @@ export const room1: Room = {
       150,
       0x652121,
       true,
-      true,
-      "bronze-key",
       "room2",
       { x: 400, y: 500 },
+      true,
+      "bronze-key",
     ),
 
     new Item("key", 350, 350, 20, 20, 0xffff00, "silver-key"),

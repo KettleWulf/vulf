@@ -16,19 +16,10 @@ export const room2: Room = {
 
     new GameObject("wall-west", 0, 0, 20, 600, 0x654321, true),
 
-    new Passage(
-      "door-east",
-      780,
-      400,
-      20,
-      50,
-      0x652121,
-      true,
-      false,
-      "none",
-      "room1",
-      { x: 750, y: 400 },
-    ),
+    new Passage("door-east", 780, 400, 20, 50, 0x652121, true, "room1", {
+      x: 750,
+      y: 400,
+    }),
 
     new Item("key", 350, 350, 20, 20, 0xffff00, "bronze-key"),
   ],

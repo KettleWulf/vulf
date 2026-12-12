@@ -5,7 +5,7 @@ import type { Player } from "./Player";
 
 export class Passage extends InteractableObject {
   public locked: boolean;
-  public requiredItemId: string;
+  public requiredItemId: string | null;
   public destinationRoomId: RoomId;
   public destinationPosition: Position;
 
@@ -17,10 +17,10 @@ export class Passage extends InteractableObject {
     height: number,
     color: number,
     collidable: boolean,
-    locked: boolean,
-    requiredItemId: string,
     destinationRoomId: RoomId,
     destinationPosition: Position,
+    locked: boolean = false,
+    requiredItemId: string | null = null,
   ) {
     super(id, x, y, width, height, color, collidable);
 
@@ -31,7 +31,10 @@ export class Passage extends InteractableObject {
   }
 
   interact(player: Player): void {
-    if (player.inventory.includes(this.requiredItemId)) {
+    if (
+      this.requiredItemId === null ||
+      player.inventory.includes(this.requiredItemId)
+    ) {
       this.locked = false;
       console.log(`Unlocked passage: ${this.id}`);
     } else {
