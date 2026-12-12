@@ -166,6 +166,8 @@ export const Canvas = () => {
               object.interact(player);
             }
           });
+
+          keys.delete("e");
         }
 
         roomState.currentRoom.objects.forEach((object) => {
