@@ -17,13 +17,18 @@ export class Container extends InteractableObject {
     requiredItem: string | null = null,
     contents: string[] = [],
   ) {
-    super(id, x, y, width, height, color);
+    super(id, x, y, width, height, color, true);
     this.locked = locked;
     this.requiredItem = requiredItem;
     this.contents = contents;
   }
 
   interact(player: Player): void {
+    if (this.contents.length === 0) {
+      console.log(`Container ${this.id} is empty.`);
+      return;
+    }
+
     if (
       this.requiredItem === null ||
       player.inventory.includes(this.requiredItem)
@@ -38,6 +43,7 @@ export class Container extends InteractableObject {
         `Player ${player.id} opened container ${this.id} and found: ${this.contents.join(", ")}`,
       );
       this.contents = [];
+      return;
     }
   }
 }

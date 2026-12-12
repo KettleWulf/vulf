@@ -1,3 +1,4 @@
+import { Container } from "../objects/Container";
 import { GameObject } from "../objects/GameObject";
 import { Item } from "../objects/Item";
 import { Passage } from "../objects/Passage";
@@ -15,6 +16,11 @@ export const room2: Room = {
     new GameObject("wall-east", 780, 0, 20, 600, 0x654321, true),
 
     new GameObject("wall-west", 0, 0, 20, 600, 0x654321, true),
+
+    new Container("chest", 400, 300, 50, 50, 0x8b4513, true, "silver-key", [
+      "gold-coin",
+      "silver-coin",
+    ]),
 
     new Passage("door-east", 780, 400, 20, 50, 0x652121, true, "room1", {
       x: 750,
