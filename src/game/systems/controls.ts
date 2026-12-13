@@ -1,12 +1,21 @@
 export const setKeys = (signal: AbortSignal) => {
   const keys = new Set<string>();
+  const justPressed = new Set<string>();
 
   const handleKeyDown = (event: KeyboardEvent) => {
-    keys.add(event.key.toLowerCase());
+    const key = event.key.toLowerCase();
+
+    if (!keys.has(key)) {
+      justPressed.add(key);
+    }
+
+    keys.add(key);
   };
 
   const handleKeyUp = (event: KeyboardEvent) => {
-    keys.delete(event.key.toLowerCase());
+    const key = event.key.toLowerCase();
+
+    keys.delete(key);
   };
 
   window.addEventListener("keydown", handleKeyDown, { signal });
@@ -14,5 +23,5 @@ export const setKeys = (signal: AbortSignal) => {
 
   window.addEventListener("blur", () => keys.clear(), { signal });
 
-  return keys;
+  return { keys, justPressed };
 };

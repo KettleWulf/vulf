@@ -115,7 +115,7 @@ export const Canvas = () => {
 
       loadRoom(roomState.currentRoom.id, startPosition);
 
-      const keys = setKeys(controller.signal);
+      const { keys, justPressed } = setKeys(controller.signal);
 
       app.ticker.add((ticker) => {
         const speed = player.speed * ticker.deltaTime;
@@ -160,14 +160,14 @@ export const Canvas = () => {
           );
         }
 
-        if (keys.has("e")) {
+        if (justPressed.has("e")) {
           roomState.interactables.forEach((object) => {
             if (isColliding(player, object.actionArea)) {
               object.interact(player);
             }
           });
 
-          keys.delete("e");
+          justPressed.clear();
         }
 
         roomState.currentRoom.objects.forEach((object) => {

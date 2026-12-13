@@ -40,7 +40,7 @@ export class Container extends InteractableObject {
     if (!this.locked) {
       player.inventory.push(...this.contents);
       console.log(
-        `Player ${player.id} opened container ${this.id} and found: ${this.contents.join(", ")}`,
+        `Opened container ${this.id} and found: ${this.contents.join(", ")}`,
       );
       this.contents = [];
       return;
