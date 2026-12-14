@@ -175,13 +175,16 @@ export const Canvas = () => {
         }
 
         if (justPressed.has("e")) {
-          roomState.interactables.forEach((object) => {
-            if (isColliding(player, object.actionArea)) {
-              const msg = object.interact(player);
-              feedbackText.text = msg;
-              feedbackTimeLeft = feedbackDuration;
-            }
-          });
+          const object = roomState.interactables.find((object) =>
+            isColliding(player, object.actionArea),
+          );
+
+          if (object) {
+            const msg = object.interact(player);
+
+            feedbackText.text = msg;
+            feedbackTimeLeft = feedbackDuration;
+          }
         }
 
         roomState.currentRoom.objects.forEach((object) => {
