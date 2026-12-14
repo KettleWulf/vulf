@@ -54,6 +54,11 @@ export const Canvas = () => {
         },
       });
 
+      feedbackText.position.set(10, 10);
+
+      const feedbackDuration = 3000;
+      let feedbackTimeLeft = 0;
+
       const roomState = {
         currentRoom: rooms["room1"],
         obstacles: [] as GameObject[],
@@ -174,10 +179,9 @@ export const Canvas = () => {
             if (isColliding(player, object.actionArea)) {
               const msg = object.interact(player);
               feedbackText.text = msg;
+              feedbackTimeLeft = feedbackDuration;
             }
           });
-
-          justPressed.clear();
         }
 
         roomState.currentRoom.objects.forEach((object) => {
@@ -192,7 +196,18 @@ export const Canvas = () => {
 
         checkRoomTransition();
 
+        if (feedbackTimeLeft > 0) {
+          feedbackTimeLeft -= ticker.deltaMS;
+
+          if (feedbackTimeLeft <= 0) {
+            feedbackText.text = "";
+            feedbackTimeLeft = 0;
+          }
+        }
+
         playerGraphic.position.set(player.x, player.y);
+
+        justPressed.clear();
       });
 
       container.appendChild(app.canvas);
