@@ -13,7 +13,7 @@ export abstract class InteractableObject extends GameObject {
     };
   }
 
-  abstract interact(player: Player): void;
+  abstract interact(player: Player): string;
 
   constructor(
     id: string,

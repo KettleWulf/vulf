@@ -17,7 +17,7 @@ export const room2: Room = {
 
     new GameObject("wall-west", 0, 0, 20, 600, 0x654321, true),
 
-    new Container("chest", 400, 300, 50, 50, 0x8b4513, true, "silver-key", [
+    new Container("chest", 400, 300, 50, 50, 0x8b4513, true, "bronze-key", [
       "gold-coin",
       "silver-coin",
     ]),

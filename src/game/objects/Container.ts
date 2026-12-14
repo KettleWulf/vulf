@@ -23,27 +23,21 @@ export class Container extends InteractableObject {
     this.contents = contents;
   }
 
-  interact(player: Player): void {
+  interact(player: Player): string {
     if (this.contents.length === 0) {
-      console.log(`Container ${this.id} is empty.`);
-      return;
+      return `Container ${this.id} is empty.`;
     }
 
-    if (
-      this.requiredItem === null ||
-      player.inventory.includes(this.requiredItem)
-    ) {
-      this.locked = false;
-      console.log(`Unlocked container: ${this.id}`);
+    if (this.locked && !player.inventory.includes(this.requiredItem ?? "")) {
+      return `${this.id} is locked.`;
     }
 
-    if (!this.locked) {
-      player.inventory.push(...this.contents);
-      console.log(
-        `Opened container ${this.id} and found: ${this.contents.join(", ")}`,
-      );
-      this.contents = [];
-      return;
-    }
+    this.locked = false;
+
+    const foundItems = this.contents.join(", ");
+    player.inventory.push(...this.contents);
+    this.contents = [];
+
+    return `You found: ${foundItems}`;
   }
 }

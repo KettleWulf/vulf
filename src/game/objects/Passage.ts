@@ -30,15 +30,15 @@ export class Passage extends InteractableObject {
     this.destinationPosition = destinationPosition;
   }
 
-  interact(player: Player): void {
+  interact(player: Player): string {
     if (
       this.requiredItemId === null ||
       player.inventory.includes(this.requiredItemId)
     ) {
       this.locked = false;
-      console.log(`Unlocked passage: ${this.id}`);
+      return `Unlocked passage: ${this.id}`;
     } else {
-      console.log(`Locked`);
+      return `Locked`;
     }
   }
 }
