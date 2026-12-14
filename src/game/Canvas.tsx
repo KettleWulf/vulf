@@ -1,4 +1,4 @@
-import { Application, Graphics } from "pixi.js";
+import { Application, Graphics, Text } from "pixi.js";
 import { useEffect, useRef } from "react";
 import { isColliding, tryMove } from "./systems/collisions";
 import { Player } from "./objects/Player";
@@ -46,6 +46,14 @@ export const Canvas = () => {
       playerGraphic.fill(player.color);
       playerGraphic.position.set(player.x, player.y);
 
+      const feedbackText = new Text({
+        text: "",
+        style: {
+          fontSize: 20,
+          fill: 0xffffff,
+        },
+      });
+
       const roomState = {
         currentRoom: rooms["room1"],
         obstacles: [] as GameObject[],
@@ -88,6 +96,7 @@ export const Canvas = () => {
         );
 
         app.stage.addChild(playerGraphic);
+        app.stage.addChild(feedbackText);
       };
 
       const checkRoomTransition = () => {
@@ -163,7 +172,8 @@ export const Canvas = () => {
         if (justPressed.has("e")) {
           roomState.interactables.forEach((object) => {
             if (isColliding(player, object.actionArea)) {
-              object.interact(player);
+              const msg = object.interact(player);
+              feedbackText.text = msg;
             }
           });
 
