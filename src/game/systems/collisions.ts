@@ -16,6 +16,13 @@ export const isColliding = (a: Rect, b: Rect): boolean => {
   );
 };
 
+export const getDistance = (a: Rect, b: Rect): number => {
+  const dx = a.x + a.width / 2 - (b.x + b.width / 2);
+  const dy = a.y + a.height / 2 - (b.y + b.height / 2);
+
+  return Math.hypot(dx, dy);
+};
+
 export const tryMove = (
   nextOnAxis: number,
   axis: "x" | "y",
