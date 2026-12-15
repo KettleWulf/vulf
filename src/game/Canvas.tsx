@@ -1,6 +1,6 @@
 import { Application, Graphics, Text } from "pixi.js";
 import { useEffect, useRef } from "react";
-import { isColliding, tryMove } from "./systems/collisions";
+import { getDistance, isColliding, tryMove } from "./systems/collisions";
 import { Player } from "./objects/Player";
 import { setKeys } from "./systems/controls";
 import { InteractableObject } from "./objects/InteractableObject";
@@ -175,12 +175,26 @@ export const Canvas = () => {
         }
 
         if (justPressed.has("e")) {
-          const object = roomState.interactables.find((object) =>
+          const nearby = roomState.interactables.filter((object) =>
             isColliding(player, object.actionArea),
           );
 
-          if (object) {
-            const msg = object.interact(player);
+          const target = nearby.reduce<InteractableObject | null>(
+            (closest, object) => {
+              if (
+                !closest ||
+                getDistance(player, object) < getDistance(player, closest)
+              ) {
+                return object;
+              }
+
+              return closest;
+            },
+            null,
+          );
+
+          if (target) {
+            const msg = target.interact(player);
 
             feedbackText.text = msg;
             feedbackTimeLeft = feedbackDuration;
