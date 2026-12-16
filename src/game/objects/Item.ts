@@ -1,5 +1,5 @@
+import { useGameStore } from "../store/gameStore";
 import { InteractableObject } from "./InteractableObject";
-import type { Player } from "./Player";
 
 export class Item extends InteractableObject {
   public itemId: string;
@@ -18,12 +18,14 @@ export class Item extends InteractableObject {
     this.itemId = itemId;
   }
 
-  interact(player: Player): string {
+  interact(): string {
     if (this.collected) return "";
     this.collected = true;
-    player.inventory.push(this.itemId);
+    useGameStore.getState().addItems([this.itemId]);
 
-    console.log(`Player inventory: ${player.inventory.join(", ")}`);
+    console.log(
+      `Player inventory: ${useGameStore.getState().inventory.join(", ")}`,
+    );
     return `Collected item: ${this.itemId}`;
   }
 }
