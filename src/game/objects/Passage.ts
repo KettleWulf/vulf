@@ -1,7 +1,7 @@
 import type { RoomId } from "../rooms/rooms";
 import type { Position } from "../systems/movement";
 import { InteractableObject } from "./InteractableObject";
-import type { Player } from "./Player";
+import { useGameStore } from "../store/gameStore";
 
 export class Passage extends InteractableObject {
   public locked: boolean;
@@ -30,10 +30,10 @@ export class Passage extends InteractableObject {
     this.destinationPosition = destinationPosition;
   }
 
-  interact(player: Player): string {
+  interact(): string {
     if (
       this.requiredItemId === null ||
-      player.inventory.includes(this.requiredItemId)
+      useGameStore.getState().inventory.includes(this.requiredItemId)
     ) {
       this.locked = false;
       return `Unlocked passage: ${this.id}`;
