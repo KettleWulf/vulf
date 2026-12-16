@@ -22,7 +22,7 @@ export const room2: Room = {
       "silver-coin",
     ]),
 
-    new Container("chest2", 400, 200, 50, 50, 0x8b4513, true, "bronze-key", [
+    new Container("chest2", 400, 200, 50, 50, 0x8b4513, true, null, [
       "gold-statue",
       "silver-statue",
     ]),

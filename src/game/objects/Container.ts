@@ -1,5 +1,5 @@
+import { useGameStore } from "../store/gameStore";
 import { InteractableObject } from "./InteractableObject";
-import type { Player } from "./Player";
 
 export class Container extends InteractableObject {
   public locked: boolean;
@@ -23,19 +23,22 @@ export class Container extends InteractableObject {
     this.contents = contents;
   }
 
-  interact(player: Player): string {
+  interact(): string {
     if (this.contents.length === 0) {
       return `Container ${this.id} is empty.`;
     }
 
-    if (this.locked && !player.inventory.includes(this.requiredItem ?? "")) {
+    if (
+      this.locked &&
+      !useGameStore.getState().inventory.includes(this.requiredItem ?? "")
+    ) {
       return `${this.id} is locked.`;
     }
 
     this.locked = false;
 
     const foundItems = this.contents.join(", ");
-    player.inventory.push(...this.contents);
+    useGameStore.getState().addItems(this.contents);
     this.contents = [];
 
     return `You found: ${foundItems}`;
