@@ -1,5 +1,5 @@
 import { Application, Graphics, Text } from "pixi.js";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getDistance, isColliding, tryMove } from "./systems/collisions";
 import { Player } from "./objects/Player";
 import { setKeys } from "./systems/controls";
@@ -10,11 +10,15 @@ import { Passage } from "./objects/Passage";
 import { rooms } from "./rooms/rooms";
 import type { RoomId } from "./rooms/rooms";
 import type { Position } from "./systems/movement";
+import { useGameStore } from "./store/gameStore";
 
 const startPosition: Position = { x: 400, y: 300 };
 
 export const Canvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const [isInventoryOpen, setIsInventoryOpen] = useState(false);
+  const inventory = useGameStore((state) => state.inventory);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -242,5 +246,36 @@ export const Canvas = () => {
     };
   }, []);
 
-  return <div ref={containerRef} />;
+  return (
+    <div className="relative w-fit">
+      <div ref={containerRef} />
+
+      <button
+        type="button"
+        onClick={() => setIsInventoryOpen((prev) => !prev)}
+        className="absolute top-4 right-4 rounded bg-stone-800 p-3 text-white"
+        aria-label="Toggle inventory"
+      >
+        Bag
+      </button>
+
+      {isInventoryOpen && (
+        <div className="absolute top-16 right-4 z-10 w-64 rounded border border-stone-600 bg-stone-900 p-4 text-white shadow-xl">
+          <h2 className="mb-3 font-bold">Inventory</h2>
+
+          {inventory.length === 0 ? (
+            <p className="text-sm text-stone-400">Your bag is empty.</p>
+          ) : (
+            <ul className="space-y-2">
+              {inventory.map((item, index) => (
+                <li key={`${item}-${index}`} className="text-sm">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
 };
