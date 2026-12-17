@@ -211,6 +211,10 @@ export const Canvas = () => {
           }
         }
 
+        if (justPressed.has("i")) {
+          toggleInventory();
+        }
+
         roomState.currentRoom.objects.forEach((object) => {
           if (object instanceof Item) {
             const graphic = graphics.get(object);
