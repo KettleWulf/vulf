@@ -31,14 +31,18 @@ export class Passage extends InteractableObject {
   }
 
   interact(): string {
-    if (
-      this.requiredItemId === null ||
-      useGameStore.getState().inventory.includes(this.requiredItemId)
-    ) {
-      this.locked = false;
-      return `Unlocked passage: ${this.id}`;
-    } else {
-      return `Locked`;
+    if (this.locked) {
+      if (
+        this.requiredItemId === null ||
+        useGameStore.getState().inventory.includes(this.requiredItemId)
+      ) {
+        this.locked = false;
+        return `Unlocked passage: ${this.id}`;
+      } else {
+        return `Locked`;
+      }
     }
+
+    return "";
   }
 }
