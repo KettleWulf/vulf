@@ -18,7 +18,13 @@ export const Canvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [isInventoryOpen, setIsInventoryOpen] = useState(false);
+  const inventoryRef = useRef(false);
   const inventory = useGameStore((state) => state.inventory);
+
+  const toggleInventory = () => {
+    inventoryRef.current = !inventoryRef.current;
+    setIsInventoryOpen(inventoryRef.current);
+  };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -252,7 +258,7 @@ export const Canvas = () => {
 
       <button
         type="button"
-        onClick={() => setIsInventoryOpen((prev) => !prev)}
+        onClick={toggleInventory}
         className="absolute top-4 right-4 rounded bg-stone-800 p-3 text-white"
         aria-label="Toggle inventory"
       >
@@ -261,8 +267,6 @@ export const Canvas = () => {
 
       {isInventoryOpen && (
         <div className="absolute top-16 right-4 z-10 w-64 rounded border border-stone-600 bg-stone-900 p-4 text-white shadow-xl">
-          <h2 className="mb-3 font-bold">Inventory</h2>
-
           {inventory.length === 0 ? (
             <p className="text-sm text-stone-400">Your bag is empty.</p>
           ) : (
