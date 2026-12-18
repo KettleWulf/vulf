@@ -10,7 +10,6 @@ import { Passage } from "./objects/Passage";
 import { rooms } from "./rooms/rooms";
 import type { RoomId } from "./rooms/rooms";
 import type { Position } from "./systems/movement";
-import { useGameStore } from "./store/gameStore";
 import Inventory from "../components/Inventory";
 
 const startPosition: Position = { x: 400, y: 300 };
@@ -20,7 +19,6 @@ export const Canvas = () => {
 
   const [isInventoryOpen, setIsInventoryOpen] = useState(false);
   const inventoryRef = useRef(false);
-  const inventory = useGameStore((state) => state.inventory);
 
   const toggleInventory = () => {
     inventoryRef.current = !inventoryRef.current;
