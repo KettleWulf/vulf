@@ -11,6 +11,7 @@ import { rooms } from "./rooms/rooms";
 import type { RoomId } from "./rooms/rooms";
 import type { Position } from "./systems/movement";
 import { useGameStore } from "./store/gameStore";
+import Inventory from "../components/Inventory";
 
 const startPosition: Position = { x: 400, y: 300 };
 
@@ -270,21 +271,7 @@ export const Canvas = () => {
         Bag
       </button>
 
-      {isInventoryOpen && (
-        <div className="absolute top-16 right-4 z-10 w-64 rounded border border-stone-600 bg-stone-900 p-4 text-white shadow-xl">
-          {inventory.length === 0 ? (
-            <p className="text-sm text-stone-400">Your bag is empty.</p>
-          ) : (
-            <ul className="space-y-2">
-              {inventory.map((item, index) => (
-                <li key={`${item}-${index}`} className="text-sm">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
+      {isInventoryOpen && <Inventory />}
     </div>
   );
 };
