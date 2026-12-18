@@ -143,71 +143,72 @@ export const Canvas = () => {
 
       app.ticker.add((ticker) => {
         const speed = player.speed * ticker.deltaTime;
+        if (!inventoryRef.current) {
+          if (keys.has("w")) {
+            tryMove(
+              player.y - speed,
+              "y",
+              player,
+              roomState.obstacles,
+              roomState.passages,
+            );
+          }
 
-        if (keys.has("w")) {
-          tryMove(
-            player.y - speed,
-            "y",
-            player,
-            roomState.obstacles,
-            roomState.passages,
-          );
-        }
+          if (keys.has("s")) {
+            tryMove(
+              player.y + speed,
+              "y",
+              player,
+              roomState.obstacles,
+              roomState.passages,
+            );
+          }
 
-        if (keys.has("s")) {
-          tryMove(
-            player.y + speed,
-            "y",
-            player,
-            roomState.obstacles,
-            roomState.passages,
-          );
-        }
+          if (keys.has("a")) {
+            tryMove(
+              player.x - speed,
+              "x",
+              player,
+              roomState.obstacles,
+              roomState.passages,
+            );
+          }
 
-        if (keys.has("a")) {
-          tryMove(
-            player.x - speed,
-            "x",
-            player,
-            roomState.obstacles,
-            roomState.passages,
-          );
-        }
+          if (keys.has("d")) {
+            tryMove(
+              player.x + speed,
+              "x",
+              player,
+              roomState.obstacles,
+              roomState.passages,
+            );
+          }
 
-        if (keys.has("d")) {
-          tryMove(
-            player.x + speed,
-            "x",
-            player,
-            roomState.obstacles,
-            roomState.passages,
-          );
-        }
+          if (justPressed.has("e")) {
+            const nearby = roomState.interactables.filter((object) =>
+              isColliding(player, object.actionArea),
+            );
 
-        if (justPressed.has("e")) {
-          const nearby = roomState.interactables.filter((object) =>
-            isColliding(player, object.actionArea),
-          );
+            const target = nearby.reduce<InteractableObject | null>(
+              (closest, object) => {
+                if (
+                  !closest ||
+                  getDistance(player, object) < getDistance(player, closest)
+                ) {
+                  return object;
+                }
 
-          const target = nearby.reduce<InteractableObject | null>(
-            (closest, object) => {
-              if (
-                !closest ||
-                getDistance(player, object) < getDistance(player, closest)
-              ) {
-                return object;
-              }
+                return closest;
+              },
+              null,
+            );
 
-              return closest;
-            },
-            null,
-          );
+            if (target) {
+              const msg = target.interact(player);
 
-          if (target) {
-            const msg = target.interact(player);
-
-            feedbackText.text = msg;
-            feedbackTimeLeft = feedbackDuration;
+              feedbackText.text = msg;
+              feedbackTimeLeft = feedbackDuration;
+            }
           }
         }
 
